@@ -9,22 +9,31 @@ import Document, {
 import fs from 'fs'
 import path from 'path'
 
-function getFaviconHref(): string | null {
+function faviconLinks() {
     const publicDir = path.join(process.cwd(), 'public')
-    const extensions = ['.ico', '.png', '.svg', '.jpg', '.jpeg', '.gif', '.webp']
+    const sized = [
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180', file: 'apple-touch-icon.png' },
+        { rel: 'icon', href: '/favicon-16.png', sizes: '16x16', type: 'image/png', file: 'favicon-16.png' },
+        { rel: 'icon', href: '/favicon-32.png', sizes: '32x32', type: 'image/png', file: 'favicon-32.png' },
+    ].filter((item) => fs.existsSync(path.join(publicDir, item.file)))
 
-    for (const ext of extensions) {
-        if (fs.existsSync(path.join(publicDir, `favicon${ext}`))) {
-            return `/favicon${ext}`
-        }
+    if (sized.length > 0) {
+        return sized.map((item) => (
+            <link key={item.href} rel={item.rel} href={item.href} sizes={item.sizes} type={'type' in item ? item.type : undefined} />
+        ))
     }
 
+    const extensions = ['.ico', '.png', '.svg', '.jpg', '.jpeg', '.gif', '.webp']
+    for (const ext of extensions) {
+        if (fs.existsSync(path.join(publicDir, `favicon${ext}`))) {
+            return <link rel="icon" href={`/favicon${ext}`} />
+        }
+    }
     return null
 }
 
 interface CustomDocumentProps extends DocumentInitialProps {
     lang: string
-    faviconHref: string | null
 }
 
 export default class MyDocument extends Document<CustomDocumentProps> {
@@ -38,27 +47,28 @@ export default class MyDocument extends Document<CustomDocumentProps> {
         let lang = defaultLang
 
         const slugParam = ctx.query?.slug
-        const slug = Array.isArray(slugParam) ? slugParam[0] : slugParam
+        // [...slug] дає масив: ['meisjesnamen', 'amira'] → 'meisjesnamen/amira'
+        const normalizeSlug = (value: unknown) => String(value || '').replace(/^\/+|\/+$/g, '')
+        const slug = normalizeSlug(Array.isArray(slugParam) ? slugParam.join('/') : slugParam)
 
         if (slug && Array.isArray(data?.pages)) {
-            const currentPage = data.pages.find((page: any) => page?.slug === slug)
+            const currentPage = data.pages.find((page: any) => normalizeSlug(page?.slug) === slug)
             lang = currentPage?.lang || defaultLang || 'en'
         }
 
         return {
             ...initialProps,
             lang,
-            faviconHref: getFaviconHref(),
         }
     }
 
     render() {
-        const { lang, faviconHref } = this.props
+        const { lang } = this.props
 
         return (
             <Html lang={lang}>
                 <Head>
-                    {faviconHref && <link rel="icon" href={faviconHref} />}
+                    {faviconLinks()}
                 </Head>
                 <body>
                 <Main />

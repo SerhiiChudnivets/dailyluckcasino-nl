@@ -2,6 +2,84 @@ import React, { useState, useEffect } from 'react'
 import Head from 'next/head'
 import { renderSeoMarkup } from './seoMarkup'
 
+/**
+ * Внутрішні посилання в контенті (поле content з Постмаксу) → просте <a href="/шлях/">текст</a>.
+ * Внутрішнє = відносний шлях ("/games/", "#anchor") або повний URL на домен сайту
+ * ("https://site.com/games/" → "/games/"). Прибираються target, rel, class та інші атрибути.
+ * Посилання на інші сайти лишаються без змін.
+ */
+function cleanInternalLinks(html: string, siteUrl?: string): string {
+  if (!html || !/<a\b/i.test(html)) return html
+  const host = String(siteUrl || '')
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/^www\./i, '')
+    .replace(/[/?#].*$/, '')
+    .toLowerCase()
+
+  return html.replace(/<a\b([^>]*)>/gi, (tag, attrs: string) => {
+    const hrefMatch = attrs.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i)
+    if (!hrefMatch) return tag
+    const href = (hrefMatch[1] ?? hrefMatch[2] ?? hrefMatch[3] ?? '').trim()
+
+    let path: string | null = null
+    if (/^\/(?!\/)/.test(href) || href.startsWith('#')) {
+      path = href
+    } else if (host) {
+      const abs = href.match(/^(?:https?:)?\/\/([^/?#]+)(.*)$/i)
+      const linkHost = abs ? abs[1].toLowerCase().replace(/^www\./, '').replace(/:\d+$/, '') : ''
+      if (abs && linkHost === host) path = abs[2] || '/'
+    }
+    if (path === null) return tag // посилання на інший сайт — без змін
+    if (!path.startsWith('/') && !path.startsWith('#')) path = `/${path}`
+    return `<a href="${path.replace(/"/g, '&quot;')}">`
+  })
+}
+
+/**
+ * Ділить HTML-контент (поле content з Постмаксу) на <section> по H2:
+ * кожен H2 верхнього рівня + усе до наступного H2 → <section>. Контент до першого H2 лишається як є.
+ * H2, вкладені в інші блоки, не чіпаються. <section> без стилів — візуально нічого не змінюється.
+ */
+const H2_SECTION_VOID_TAGS = new Set([
+  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
+  'link', 'meta', 'param', 'source', 'track', 'wbr',
+])
+
+function wrapH2Sections(html: string): string {
+  if (!html || !/<h2[\s>]/i.test(html)) return html
+
+  // Позиції H2, що стоять на верхньому рівні контенту (глибина вкладеності 0)
+  const splitPoints: number[] = []
+  const tagRegex = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w:-]*)\b[^>]*?(\/?)>/g
+  let depth = 0
+  let match: RegExpExecArray | null
+
+  while ((match = tagRegex.exec(html)) !== null) {
+    if (match[0].startsWith('<!--')) continue
+    const isClosing = match[1] === '/'
+    const tag = match[2].toLowerCase()
+    const selfClosing = match[3] === '/' || H2_SECTION_VOID_TAGS.has(tag)
+
+    if (isClosing) {
+      depth = Math.max(0, depth - 1)
+    } else {
+      if (tag === 'h2' && depth === 0) splitPoints.push(match.index)
+      if (!selfClosing) depth += 1
+    }
+  }
+
+  if (splitPoints.length === 0) return html
+
+  let result = html.slice(0, splitPoints[0])
+  splitPoints.forEach((start, i) => {
+    const end = i + 1 < splitPoints.length ? splitPoints[i + 1] : html.length
+    result += `<section>${html.slice(start, end)}</section>`
+  })
+  return result
+}
+
+
 interface MediaFile {
   id?: number
   name?: string
@@ -174,7 +252,7 @@ const styles = `
 
   .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
 
-  header {
+  .site-header {
     position: sticky; top: 0; z-index: 50;
     background: var(--secondary); backdrop-filter: blur(12px);
   }
@@ -253,8 +331,8 @@ const styles = `
   }
   .submenu a:hover { background: var(--accent); color: var(--primary); }
 
-  footer .nav-content { padding: 1rem 0; font-size: 0.875rem; }
-  footer .nav-link { font-size: 0.875rem; }
+  .site-footer .nav-content { padding: 1rem 0; font-size: 0.875rem; }
+  .site-footer .nav-link { font-size: 0.875rem; }
 
   .breadcrumbs-section {
     background: var(--background);
@@ -299,7 +377,7 @@ const styles = `
   }
 
   .hero-background {
-    background: #00000070; padding: 1.5rem; border-radius: 1rem; margin-bottom: 1rem;
+    background: rgba(0, 0, 0, 0.75); padding: 1.5rem; border-radius: 1rem; margin-bottom: 1rem;
   }
 
   .hero-content {
@@ -308,8 +386,8 @@ const styles = `
   }
 
   .hero-badge {
-    display: inline-block; background: color-mix(in srgb, var(--primary) 40%, transparent);
-    color: var(--muted-foreground); padding: 0.25rem 1rem; border-radius: 9999px;
+    display: inline-block; background: rgba(0, 0, 0, 0.8);
+    color: var(--primary); padding: 0.25rem 1rem; border-radius: 9999px;
     font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem; width: fit-content;
   }
 
@@ -324,7 +402,7 @@ const styles = `
   .bonus-popup .color-main-btn { background: var(--cta-bg); }
   .color-main-btn { color: var(--color-main-btn); box-shadow: 0 0 10px var(--primary); }
 
-  .slots-section { padding: 4rem 0; background: var(--background); }
+  .slots-section { padding: 2rem 0 4rem; background: var(--background); }
 
   .slot-background {
     width: 100%; height: 100%; display: flex; flex-direction: column;
@@ -333,6 +411,7 @@ const styles = `
   .slot-play-btn { background: transparent; box-shadow: none; font-size: 2.5rem; line-height: 1; padding: 0; }
 
   .section-title {
+    line-height: 1.25;
     text-align: center; font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 2rem;
   }
 
@@ -366,7 +445,7 @@ const styles = `
   .slot-card:hover .slot-overlay { opacity: 1; }
   .slot-name { color: #fff; font-weight: 700; font-size: 1.125rem; }
 
-  .bonuses-section { padding: 4rem 0; background: var(--secondary); }
+  .bonuses-section { padding: 2rem 0 4rem; background: var(--secondary); }
   .bonuses-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; padding: 0 2rem;
   }
@@ -395,23 +474,26 @@ const styles = `
   .content-section { padding: 2rem 0; background: var(--background); }
 
   .content-wrapper {
-    max-width: 56rem; margin: 0 auto; color: var(--foreground); line-height: 1.8; font-size: 1.125rem;
+    max-width: none; margin: 0 auto; padding: 0 2rem; color: var(--foreground); line-height: 1.5; font-size: 1rem;
   }
 
   .content-wrapper h1, .content-wrapper h2, .content-wrapper h3, .content-wrapper h4 {
-    color: var(--primary); margin: 2rem 0 1rem; font-weight: 700; text-align: center;
+    line-height: 1.25;
+    color: var(--primary); margin: 1.5rem 0 0.75rem; font-weight: 700; text-align: center;
   }
   .content-wrapper h1 { font-size: 2.5rem; }
   .content-wrapper h2 { font-size: 2rem; }
   .content-wrapper h3 { font-size: 1.5rem; }
 
   .content-wrapper p {
-    margin-bottom: 1.5rem; color: var(--muted-foreground); line-height: 1.75rem;
-    font-size: 1.125rem; font-weight: 200;
+    margin-bottom: 1rem; color: var(--muted-foreground); line-height: 1.5;
+    font-size: 1rem; font-weight: 200;
   }
 
   .content-wrapper a { color: var(--button-bg); text-decoration: underline; }
   .content-wrapper a:hover { opacity: 0.8; }
+  /* Внутрішня перелінковка — кольором заголовків */
+  .content-wrapper a[href^="/"], .content-wrapper a[href^="#"] { color: var(--primary); }
 
   .content-wrapper img {
     display: block;
@@ -422,11 +504,11 @@ const styles = `
   }
 
   .content-wrapper ul, .content-wrapper ol {
-    margin: 1.5rem 0; padding-left: 2rem; color: var(--muted-foreground);
+    margin: 1rem 0; padding-left: 1.25rem; color: var(--muted-foreground);
   }
 
   .content-wrapper table {
-    width: 100%; border-collapse: separate; border-spacing: 0; margin: 1.5rem 0;
+    width: 100%; border-collapse: separate; border-spacing: 0; margin: 1rem 0;
     background: var(--background); border-radius: 10px; overflow: hidden;
   }
   .content-wrapper thead th {
@@ -444,7 +526,7 @@ const styles = `
     color: var(--foreground);
   }
 
-  .content-wrapper li { margin-bottom: 0.5rem; }
+  .content-wrapper li { margin-bottom: 0.25rem; }
 
   .content-wrapper blockquote {
     border-left: 4px solid var(--primary); padding-left: 1.5rem;
@@ -453,7 +535,7 @@ const styles = `
 
   .faq-section { padding: 0 0 4rem 0; background: var(--background); }
   .faq-section .content-wrapper { line-height: unset; }
-  .faq-title { font-size: 2rem; font-weight: 700; color: var(--primary); text-align: center; }
+  .faq-title { line-height: 1.25; font-size: 2rem; font-weight: 700; color: var(--primary); text-align: center; }
   .faq-list { display: flex; flex-direction: column; gap: 1.5rem; }
 
   .faq-item {
@@ -479,7 +561,7 @@ const styles = `
   .faq-toggle-icon svg { transition: transform 0.3s ease; }
   .faq-toggle-icon.open { transform: rotate(180deg); }
 
-  footer {
+  .site-footer {
     background: var(--secondary); border-top: 1px solid var(--border); padding: 2rem 0 7rem 0;
   }
 
@@ -556,13 +638,33 @@ const styles = `
   }
   .btn-close:hover { color: var(--foreground); }
 
+  /* Tablets: slots 2 per row instead of 3+1 */
+  @media (max-width: 1100px) {
+    .slots-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Mobile: side paddings halved */
+  @media (max-width: 768px) {
+    .container { padding: 0 0.5rem; }
+    .slots-grid, .bonuses-grid, .content-wrapper { padding: 0 1rem; }
+    .hero-background { padding: 1.5rem 0.75rem; }
+    .slider-btn-left { left: -0.5rem; }
+    .slider-btn-right { right: -0.5rem; }
+    .slider-btn { display: none; } /* cards stack, all shown */
+  }
+
+  /* Desktop: show only the current slider window */
+  @media (min-width: 769px) {
+    .slider-item-hidden { display: none !important; }
+  }
+
   @media (max-width: 768px) {
     html, body { overflow-x: hidden; }
-    header {
+    .site-header {
       position: fixed; top: 0; left: 0; right: 0;
       backdrop-filter: none; z-index: 6000;
     }
-    header + * { margin-top: 150px; }
+    .site-header + * { margin-top: 150px; }
     .header-content {
       position: relative; flex-direction: column; justify-content: center;
       gap: 0.75rem; padding: 1rem 3.25rem 1rem;
@@ -600,8 +702,9 @@ const styles = `
       opacity: 1; visibility: visible; transform: none;
     }
     .hero-title { font-size: 2.5rem; }
-    .hero-section { padding: 2rem; }
-    .slots-grid, .bonuses-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-section { padding: 2rem 1rem; }
+    .slots-grid { grid-template-columns: repeat(2, 1fr); }
+    .bonuses-grid { grid-template-columns: 1fr; }
     .bonus-card { min-height: 220px; border-radius: 0.75rem; }
     .popup-content { padding: 1rem 0; }
     .popup-content .logo-image { height: 45px; }
@@ -699,7 +802,8 @@ export default function HomepageTemplate({ page, site }: { page: PageData; site:
 
       if (tagName === 'link') {
         const linkRel = typeof attrs.rel === 'string' ? attrs.rel.toLowerCase() : ''
-        const linkKey = linkRel === 'canonical' ? 'link:canonical' : `link:${linkRel}:${attrs.href || key}`
+        const linkHreflang = typeof attrs.hrefLang === 'string' ? attrs.hrefLang : typeof attrs.hreflang === 'string' ? attrs.hreflang : ''
+        const linkKey = linkRel === 'canonical' ? 'link:canonical' : `link:${linkRel}:${linkHreflang.toLowerCase()}:${attrs.href || key}`
         if (seenHeadTags.has(linkKey)) continue
         seenHeadTags.add(linkKey)
         tags.push(<link key={linkKey} {...attrs} />)
@@ -909,32 +1013,15 @@ export default function HomepageTemplate({ page, site }: { page: PageData; site:
     return () => window.removeEventListener('scroll', handleScroll)
   }, [isPopupDismissed])
 
-  useEffect(() => {
-    if (site.faq_schema && faqs.length > 0 && typeof document !== 'undefined') {
-      const faqSchema = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": faqs.map(({ question, answer }) => ({
-          "@type": "Question", "name": question,
-          "acceptedAnswer": { "@type": "Answer", "text": answer }
-        }))
-      }
-      const script = document.createElement("script")
-      script.type = "application/ld+json"
-      script.text = JSON.stringify(faqSchema)
-      document.head.appendChild(script)
-      return () => { document.head.removeChild(script) }
-    }
-  }, [faqs, site.faq_schema])
 
   return (
     <>
       <Head>
+        <meta charSet="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{pageSeoTitle || page.title || site.site_name || site.name}</title>
         {metaDescription && <meta name="description" content={metaDescription} />}
         <meta name="robots" content={site.allow_indexing ? 'index,follow' : 'noindex,nofollow'} />
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
         {htmlHeadContent && renderHeadTags(htmlHeadContent)}
         {renderSeoMarkup({
           data,
@@ -942,19 +1029,23 @@ export default function HomepageTemplate({ page, site }: { page: PageData; site:
           slug: page.slug,
           title: pageSeoTitle || page.title || site.site_name || site.name,
           description: metaDescription,
+          h1: heroTitle,
+          logoSize: site.logo_size,
           pageName: page.title,
           lang: page.lang || data.language_code,
           image: page.heroImage || page.hero_image || data.main_background_img,
           createdAt: page.createdAt,
           updatedAt: page.updatedAt,
           htmlHead: htmlHeadContent,
+          faqs,
+          faqSchema: Boolean(site.faq_schema),
         })}
       </Head>
       <style dangerouslySetInnerHTML={{ __html: dynamicStyles }} />
       <style dangerouslySetInnerHTML={{ __html: styles }} />
 
       <div>
-        <header>
+        <header className="site-header">
           <div className="container">
             <div className="header-content">
               <div className="logo">
@@ -1034,6 +1125,7 @@ export default function HomepageTemplate({ page, site }: { page: PageData; site:
           </div>
         </header>
 
+        <main>
         {showBreadcrumbs && (
           <section className="breadcrumbs-section" aria-label="Breadcrumb">
             <div className="container">
@@ -1085,18 +1177,21 @@ export default function HomepageTemplate({ page, site }: { page: PageData; site:
             <div className="container">
               {slotsTitle && <h2 className="section-title">{slotsTitle}</h2>}
               <div className="slider-container">
+                {slots.length > visibleSlots && (
                 <button onClick={handleSlotPrev} disabled={slotStartIndex === 0} className="slider-btn slider-btn-left">
                   <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                   </svg>
                 </button>
+                )}
                 <div className="slots-grid">
-                  {slots.slice(slotStartIndex, slotStartIndex + visibleSlots).map((slot, index) => {
-                    const slotIndex = slotStartIndex + index
+                  {slots.map((slot, slotIndex) => {
+                    const index = slotIndex
+                    const isSlotHidden = slotIndex < slotStartIndex || slotIndex >= slotStartIndex + visibleSlots
                     const logoUrl = getLogoUrl(slot)
                     const slotName = getSlotDisplayName(slot, slotIndex)
                     return (
-                      <div key={slot.id || index} className="slot-card">
+                      <div key={slot.id || index} className={`slot-card${isSlotHidden ? ' slider-item-hidden' : ''}`}>
                         {logoUrl ? (
                           <img src={logoUrl} alt={slot.logo_alt || getMediaAlt(slot.logo, slotName)} className="slot-image" />
                         ) : (
@@ -1114,11 +1209,13 @@ export default function HomepageTemplate({ page, site }: { page: PageData; site:
                     )
                   })}
                 </div>
+                {slots.length > visibleSlots && (
                 <button onClick={handleSlotNext} disabled={slotStartIndex >= slots.length - visibleSlots} className="slider-btn slider-btn-right">
                   <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </button>
+                )}
               </div>
             </div>
           </section>
@@ -1129,20 +1226,23 @@ export default function HomepageTemplate({ page, site }: { page: PageData; site:
             <div className="container">
               {bonusTitle && <h2 className="section-title">{bonusTitle}</h2>}
               <div className="slider-container">
+                {bonuses.length > visibleBonuses && (
                 <button onClick={handleBonusPrev} disabled={bonusStartIndex === 0} className="slider-btn slider-btn-left">
                   <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                   </svg>
                 </button>
+                )}
                 <div className="bonuses-grid">
-                  {bonuses.slice(bonusStartIndex, bonusStartIndex + visibleBonuses).map((bonus, index) => {
-                    const bonusIndex = bonusStartIndex + index
+                  {bonuses.map((bonus, bonusIndex) => {
+                    const index = bonusIndex
+                    const isBonusHidden = bonusIndex < bonusStartIndex || bonusIndex >= bonusStartIndex + visibleBonuses
                     const siteBonus = siteBonuses[bonusIndex]
                     const fallbackBonus = siteBonusFallbacks[bonusIndex]
                     const bonusLogo = getMediaUrl(bonus.logo)
                     const bonusName = bonus.Name || bonus.name || siteBonus?.Name || siteBonus?.name || fallbackBonus?.Name || fallbackBonus?.name || `Bonus ${bonusIndex + 1}`
                     return (
-                      <div key={bonus.id || index} className="bonus-card">
+                      <div key={bonus.id || index} className={`bonus-card${isBonusHidden ? ' slider-item-hidden' : ''}`}>
                         <div className="bonus-header">
                           {bonusLogo ? (
                             <img src={bonusLogo} alt={bonus.logo_alt || getMediaAlt(bonus.logo, bonusName)} />
@@ -1166,11 +1266,13 @@ export default function HomepageTemplate({ page, site }: { page: PageData; site:
                     )
                   })}
                 </div>
+                {bonuses.length > visibleBonuses && (
                 <button onClick={handleBonusNext} disabled={bonusStartIndex >= bonuses.length - visibleBonuses} className="slider-btn slider-btn-right">
                   <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </button>
+                )}
               </div>
             </div>
           </section>
@@ -1179,7 +1281,7 @@ export default function HomepageTemplate({ page, site }: { page: PageData; site:
         {processedContent && (
           <section className="content-section">
             <div className="container">
-              <div className="content-wrapper" dangerouslySetInnerHTML={{ __html: processedContent }} />
+              <div className="content-wrapper" dangerouslySetInnerHTML={{ __html: wrapH2Sections(cleanInternalLinks(processedContent, data.url || data.name)) }} />
             </div>
           </section>
         )}
@@ -1212,7 +1314,9 @@ export default function HomepageTemplate({ page, site }: { page: PageData; site:
           </section>
         )}
 
-        <footer>
+        </main>
+
+        <footer className="site-footer">
           <div className="container">
             <div className="footer-content">
               <div className="footer-top">

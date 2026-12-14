@@ -198,7 +198,7 @@ const styles = `
   }
 
   /* Header Styles */
-  header {
+  .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
@@ -368,12 +368,12 @@ const styles = `
     color: var(--primary);
   }
 
-  footer .nav-content {
+  .site-footer .nav-content {
     padding: 1rem 0;
     font-size: 0.875rem;
   }
 
-  footer .nav-link {
+  .site-footer .nav-link {
     font-size: 0.875rem;
   }
 
@@ -445,7 +445,7 @@ const styles = `
   }
   
   .hero-background{
-    background: #00000070;
+    background: rgba(0, 0, 0, 0.75);
     padding: 1.5rem;
     border-radius: 1rem;
     margin-bottom:1rem;
@@ -463,8 +463,8 @@ const styles = `
 
   .hero-badge {
     display: inline-block;
-    background: color-mix(in srgb, var(--primary) 40%, transparent);
-    color: var(--muted-foreground);
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--primary);
     padding: 0.25rem 1rem;
     border-radius: 9999px;
     font-size: 0.875rem;
@@ -512,7 +512,7 @@ const styles = `
 
   /* Slots Section */
   .slots-section {
-    padding: 4rem 0;
+    padding: 2rem 0 4rem;
     background: var(--background);
   }
   
@@ -528,6 +528,7 @@ const styles = `
 }
 
   .section-title {
+    line-height: 1.25;
     text-align: center;
     font-size: 2rem;
     font-weight: 700;
@@ -619,7 +620,7 @@ const styles = `
 
   /* Bonuses Section */
   .bonuses-section {
-    padding: 4rem 0;
+    padding: 2rem 0 4rem;
     background: var(--secondary);
   }
 
@@ -701,16 +702,18 @@ const styles = `
   }
 
   .content-wrapper {
-    max-width: 56rem;
+    max-width: none;
     margin: 0 auto;
+    padding: 0 2rem; /* aligned with .slots-grid / .bonuses-grid */
     color: var(--foreground);
-    line-height: 1.8;
-    font-size: 1.125rem;
+    line-height: 1.5;
+    font-size: 1rem;
   }
 
   .content-wrapper h1, .content-wrapper h2, .content-wrapper h3, .content-wrapper h4 {
+    line-height: 1.25;
     color: var(--primary);
-    margin: 2rem 0 1rem;
+    margin: 1.5rem 0 0.75rem;
     font-weight: 700;
     text-align: center;
   }
@@ -720,10 +723,10 @@ const styles = `
   .content-wrapper h3 { font-size: 1.5rem; }
 
   .content-wrapper p {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
     color: var(--muted-foreground);
-    line-height: 1.75rem;
-    font-size: 1.125rem;
+    line-height: 1.5;
+    font-size: 1rem;
     font-weight: 200;
   }
 
@@ -745,8 +748,8 @@ const styles = `
   }
 
   .content-wrapper ul, .content-wrapper ol {
-    margin: 1.5rem 0;
-    padding-left: 2rem;
+    margin: 1rem 0;
+    padding-left: 1.25rem;
     color: var(--muted-foreground);
   }
 
@@ -754,7 +757,7 @@ const styles = `
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    margin: 1.5rem 0;
+    margin: 1rem 0;
     background: var(--background);
     border-radius: 10px;
     overflow: hidden;
@@ -796,7 +799,7 @@ const styles = `
  
 
   .content-wrapper li {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
   }
 
   .content-wrapper blockquote {
@@ -815,6 +818,7 @@ const styles = `
   } 
   
   .faq-title {
+    line-height: 1.25;
     font-size: 2rem;
     font-weight: 700;
     color: var(--primary);
@@ -885,7 +889,7 @@ const styles = `
 
 
   /* Footer */
-  footer {
+  .site-footer {
     background: var(--secondary);
     border-top: 1px solid var(--border);
     padding: 2rem 0 7rem 0;
@@ -1121,13 +1125,27 @@ const styles = `
     line-height: 1.7;
   }
 
+  /* Tablets: slots 2 per row instead of 3+1 */
+  @media (max-width: 1100px) {
+    .slots-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Mobile: side paddings halved */
+  @media (max-width: 768px) {
+    .container { padding: 0 0.5rem; }
+    .slots-grid, .bonuses-grid, .content-wrapper { padding: 0 1rem; }
+    .hero-background { padding: 1.5rem 0.75rem; }
+    .slider-btn-left { left: -0.5rem; }
+    .slider-btn-right { right: -0.5rem; }
+  }
+
   @media (max-width: 768px) {
     html,
     body {
       overflow-x: hidden;
     }
 
-    header {
+    .site-header {
       position: fixed;
       top: 0;
       left: 0;
@@ -1136,7 +1154,7 @@ const styles = `
       z-index: 6000;
     }
 
-    header + * {
+    .site-header + * {
       margin-top: 150px;
     }
 
@@ -1243,12 +1261,15 @@ const styles = `
     }
 
     .hero-section {
-      padding:2rem;
+      padding: 2rem 1rem;
     }
 
-    .slots-grid,
-    .bonuses-grid {
+    .slots-grid {
       grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bonuses-grid {
+      grid-template-columns: 1fr;
     }
     .bonus-card {
       min-height: 220px;
@@ -1383,7 +1404,8 @@ export default function LandingTemplate({ page, site }: { page: PageData; site: 
 
       if (tagName === 'link') {
         const linkRel = typeof attrs.rel === 'string' ? attrs.rel.toLowerCase() : ''
-        const linkKey = linkRel === 'canonical' ? 'link:canonical' : `link:${linkRel}:${attrs.href || key}`
+        const linkHreflang = typeof attrs.hrefLang === 'string' ? attrs.hrefLang : typeof attrs.hreflang === 'string' ? attrs.hreflang : ''
+        const linkKey = linkRel === 'canonical' ? 'link:canonical' : `link:${linkRel}:${linkHreflang.toLowerCase()}:${attrs.href || key}`
         if (seenHeadTags.has(linkKey)) continue
         seenHeadTags.add(linkKey)
         tags.push(<link key={linkKey} {...attrs} />)
@@ -1534,7 +1556,7 @@ export default function LandingTemplate({ page, site }: { page: PageData; site: 
 
 
 
-      <header>
+      <header className="site-header">
         <div className="container">
           <div className="header-content">
             <div className="logo">
@@ -1753,7 +1775,7 @@ export default function LandingTemplate({ page, site }: { page: PageData; site: 
       )}
 
       {/* Footer */}
-      <footer>
+      <footer className="site-footer">
         <div className="container">
           <div className="footer-content">
             <div className="footer-top">
