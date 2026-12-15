@@ -230,14 +230,14 @@ const styles = `
     line-height: 1.6;
   }
 
-  .container {
+  .y5nxmekqdfig {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 1rem;
   }
 
   /* Header Styles */
-  .site-header {
+  .ozmiyxtyzchn {
     position: sticky;
     top: 0;
     z-index: 50;
@@ -246,19 +246,19 @@ const styles = `
    
   }
 
-  .header-content {
+  .os9kdl5aud09 {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 1rem 0;
   }
   
-  .logo {
+  .g49279t3j9xd {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
-  .logo-image{
+  .q1ul0tmmjof6{
     width: 100%;
     height: 45px;
   }
@@ -268,19 +268,19 @@ const styles = `
     color: var(--button-bg);
   }
 
-  .logo-text {
+  .kp840xmnj06q {
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--button-bg);
   }
 
-  .header-buttons {
+  .ktzvnyglm5rn {
     display: flex;
     gap: 0.75rem;
   }
 
-  .burger-button,
-  .nav-close {
+  .o8nrlhh66cds,
+  .m5afed970cw5 {
     display: none;
     align-items: center;
     justify-content: center;
@@ -293,7 +293,7 @@ const styles = `
     cursor: pointer;
   }
 
-  .btn {
+  .n9caqxoidv34 {
     padding: 0.5rem 1.5rem;
     font-weight: 600;
     border-radius: calc(var(--radius) * 1);
@@ -303,37 +303,37 @@ const styles = `
     font-size: 0.95rem;
   }
 
-  .btn-outline {
+  .gj7p7glw3fw0 {
     background: transparent;
     border: 1px solid var(--primary);
     color: var(--primary);
   }
 
-  .btn-outline:hover {
+  .gj7p7glw3fw0:hover {
     background: var(--primary);
     color: var(--primary-foreground);
   }
 
-  .btn-primary {
+  .fak3ip89ambm {
     background: var(--button-bg);
     color: var(--button-text-color);
   }
 
-  .btn-primary:hover {
+  .fak3ip89ambm:hover {
     opacity: 0.9;
   }
 
-  .btn-lg {
+  .q20i55zrykdq {
     padding: 1rem 2rem;
     font-size: 1.125rem;
   }
 
   /* Navigation Styles */
-  .nav-content li{
+  .kqui9hjxiwcw li{
     list-style-type: none;
   }
 
-  .nav-content {
+  .kqui9hjxiwcw {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -342,11 +342,11 @@ const styles = `
      color: var(--primary);
   }
 
-  .menu-item {
+  .myaxuyvnqlib {
     position: relative;
   }
 
-  .nav-link {
+  .jywo34et59i2 {
     color: var(--muted-foreground);
     text-decoration: none;
     font-weight: 500;
@@ -357,20 +357,20 @@ const styles = `
     gap: 0.25rem;
   }
 
-  .nav-link:hover {
+  .jywo34et59i2:hover {
     color: var(--primary);
   }
 
-  .menu-arrow {
+  .w8qdguw6x20y {
     font-size: 10px;
     transition: transform 0.3s;
   }
 
-  .menu-item:hover .menu-arrow {
+  .myaxuyvnqlib:hover .w8qdguw6x20y {
     transform: rotate(180deg);
   }
 
-  .submenu {
+  .ng3gyuu86wvp {
     position: absolute;
     top: 100%;
     left: 0;
@@ -387,13 +387,13 @@ const styles = `
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   }
 
-  .menu-item:hover .submenu {
+  .myaxuyvnqlib:hover .ng3gyuu86wvp {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
   }
 
-  .submenu a {
+  .ng3gyuu86wvp a {
     display: block;
     color: var(--muted-foreground);
     text-decoration: none;
@@ -402,23 +402,23 @@ const styles = `
     white-space: nowrap;
   }
 
-  .submenu a:hover {
+  .ng3gyuu86wvp a:hover {
     background: var(--accent);
     color: var(--primary);
   }
 
-  .site-footer .nav-content {
+  .n64ouklb4202 .kqui9hjxiwcw {
     padding: 1rem 0;
     font-size: 0.875rem;
   }
 
-  .site-footer .nav-link {
+  .n64ouklb4202 .jywo34et59i2 {
     font-size: 0.875rem;
   }
 
 
   /* Hero Banner Styles */
-  .hero-section {
+  .jaud8a4p6jo9 {
     position: relative;
     width: 100%;
     height: auto;
@@ -428,7 +428,7 @@ const styles = `
     background-position: center center; 
   }
 
-  .hero-bg {
+  .invtlmrsvm0z {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -436,13 +436,13 @@ const styles = `
     object-fit: cover;
   }
 
-  .hero-overlay {
+  .jg5a88aaa8ip {
     position: absolute;
     inset: 0;
     
   }
   
-  .header__gradient { 
+  .f2dywwck8whu { 
     position: absolute;
     background: linear-gradient(180deg, rgba(25, 25, 25, 0.00) 0%, #191919 100%); 
     height: 30px;
@@ -452,14 +452,14 @@ const styles = `
     z-index: 1; 
   }
   
-  .hero-background{
+  .ud3b4vbk2c7y{
     background: rgba(0, 0, 0, 0.75);
     padding: 1.5rem;
     border-radius: 1rem;
     margin-bottom:1rem;
   }
 
-  .hero-content {
+  .yh81jk8s3j4m {
     position: relative;
     height: 100%;
     display: flex;
@@ -469,7 +469,7 @@ const styles = `
   }
  
 
-  .hero-badge {
+  .lkcn9wgl7yma {
     display: inline-block;
     background: rgba(0, 0, 0, 0.8);
     color: var(--primary);
@@ -481,7 +481,7 @@ const styles = `
     width: fit-content;
   }
 
-  .hero-title {
+  .c5rqb48vape0 {
     font-size: 3.5rem;
     font-weight: 700;
     color: var(--primary);
@@ -489,42 +489,42 @@ const styles = `
     line-height: 1.1;
   }
 
-  .hero-accent {
+  .hm5myvvgpbj5 {
    
   }
 
-  .hero-subtitle {
+  .xac12uxoj31m {
     font-size: 1.25rem;
     color: var(--primary);
     margin-bottom: 0.5rem;
   }
 
-  .hero-description {
+  .jndtec4l73gq {
     color: var(--muted-foreground);
     margin-bottom: 2rem;
   }
 
-  .btn-hero {
+  .dsdp1xu190o6 {
     background: var(--cta-bg);
     box-shadow: 0 0 30px hsla(var(--button-bg), 0.4);
   }
 
-  .bonus-popup .color-main-btn {
+  .xc7szd3onxsd .ww0z4a3yuph2 {
     background: var(--cta-bg);
   }
   
-  .color-main-btn{
+  .ww0z4a3yuph2{
      color: var(--color-main-btn);
      box-shadow: 0 0 10px var(--primary);
   }
 
   /* Slots Section */
-  .slots-section {
+  .a0453sy41hjg {
     padding: 2rem 0 4rem;
     background: var(--background);
   }
   
- .slot-background {
+ .xl90i56g5hxp {
     width: 100%;
     height: 100%;
     display: flex;
@@ -536,7 +536,7 @@ const styles = `
     text-align: center;
 }
 
-  .slot-play-btn {
+  .hdqnzebscbip {
     background: transparent;
     box-shadow: none;
     font-size: 2.5rem;
@@ -544,7 +544,7 @@ const styles = `
     padding: 0;
 }
 
-  .section-title {
+  .g1lvsrrqjy6y {
     line-height: 1.25;
     text-align: center;
     font-size: 2rem;
@@ -553,11 +553,11 @@ const styles = `
     margin-bottom: 2rem;
   }
 
-  .slider-container {
+  .wpsm7e9u6fa5 {
     position: relative;
   }
 
-  .slider-btn {
+  .ihlddgwqequa {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -570,31 +570,31 @@ const styles = `
     transition: all 0.3s;
   }
 
-  .slider-btn:hover {
+  .ihlddgwqequa:hover {
     background: var(--secondary);
   }
 
-  .slider-btn:disabled {
+  .ihlddgwqequa:disabled {
     opacity: 0.3;
     cursor: not-allowed;
   }
 
-  .slider-btn-left {
+  .y0syihkc78un {
     left: -1rem;
   }
 
-  .slider-btn-right {
+  .jmwd57wtkz5l {
     right: -1rem;
   }
 
-  .slots-grid {
+  .y9xpj4f9ue04 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem;
     padding: 0 2rem;
   }
 
-  .slot-card {
+  .jhwcpowt78ui {
     position: relative;
     border-radius: 0.75rem;
     overflow: hidden;
@@ -602,18 +602,18 @@ const styles = `
     transition: transform 0.3s;
   }
 
-  .slot-card:hover {
+  .jhwcpowt78ui:hover {
     transform: scale(1.05);
   }
 
-  .slot-image {
+  .xlv0wu8vhboa {
     display: block;
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
   }
 
-  .slot-overlay {
+  .g71wdhh6a5xv {
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.7);
@@ -626,30 +626,30 @@ const styles = `
     gap: 0.75rem;
   }
 
-  .slot-card:hover .slot-overlay {
+  .jhwcpowt78ui:hover .g71wdhh6a5xv {
     opacity: 1;
   }
 
-  .slot-name {
+  .pc20c01d958q {
     color: #fff;
     font-weight: 700;
     font-size: 1.125rem;
   }
 
   /* Bonuses Section */
-  .bonuses-section {
+  .dtabl1kswdvn {
     padding: 2rem 0 4rem;
     background: var(--secondary);
   }
 
-  .bonuses-grid {
+  .ed0am2ii647m {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem;
     padding: 0 2rem;
   }
 
-  .bonus-card {
+  .pntsw40860rb {
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -659,18 +659,18 @@ const styles = `
     transition: all 0.3s;
     background: var(--background);
   }
-  .bonus-card img{
+  .pntsw40860rb img{
     max-width: 100%;
     max-height: 80px;
     object-fit: cover;
   }
 
-  .bonus-card:hover {
+  .pntsw40860rb:hover {
     border-color: var(--primary);
     box-shadow: 0 0 20px hsla(var(--primary), 0.2);
   }
 
-  .bonus-header {
+  .cf5r2czyypzk {
     height: 6rem;
     display: flex;
     align-items: center;
@@ -678,13 +678,13 @@ const styles = `
     background: #00000070;
   }
 
-  .bonus-icon {
+  .fizg4yzlvd7q {
     width: 3rem;
     height: 3rem;
     color: white;
   }
 
-  .bonus-content {
+  .tbd0rcggrzex {
     padding: 1rem;
     display: flex;
     flex-direction: column;
@@ -694,7 +694,7 @@ const styles = `
     border-radius: 0 0 0.75rem 0.75rem;
   }
 
-  .bonus-name {
+  .jw6ej3jrifa1 {
     color: var(--primary);
     font-weight: 700;
     font-size: 1.125rem;
@@ -708,27 +708,27 @@ const styles = `
     margin-bottom: 0.75rem;
   }
 
-  .bonus-content .btn {
+  .tbd0rcggrzex .n9caqxoidv34 {
     margin-top: auto;
     border-radius: 0.5rem;
   }
 
   /* Custom Content Section */
-  .content-section {
+  .llhoulrlbeso {
     padding: 2rem 0;
     background: var(--background);
   }
 
-  .content-wrapper {
+  .rpcpjyur1d52 {
     max-width: none;
     margin: 0 auto;
-    padding: 0 2rem; /* aligned with .slots-grid / .bonuses-grid */
+    padding: 0 2rem; /* aligned with .y9xpj4f9ue04 / .ed0am2ii647m */
     color: var(--foreground);
     line-height: 1.5;
     font-size: 1rem;
   }
 
-  .content-wrapper h1, .content-wrapper h2, .content-wrapper h3, .content-wrapper h4 {
+  .rpcpjyur1d52 h1, .rpcpjyur1d52 h2, .rpcpjyur1d52 h3, .rpcpjyur1d52 h4 {
     line-height: 1.25;
     color: var(--primary);
     margin: 1.5rem 0 0.75rem;
@@ -736,11 +736,11 @@ const styles = `
     text-align: center;
   }
 
-  .content-wrapper h1 { font-size: 2.5rem; }
-  .content-wrapper h2 { font-size: 2rem; }
-  .content-wrapper h3 { font-size: 1.5rem; }
+  .rpcpjyur1d52 h1 { font-size: 2.5rem; }
+  .rpcpjyur1d52 h2 { font-size: 2rem; }
+  .rpcpjyur1d52 h3 { font-size: 1.5rem; }
 
-  .content-wrapper p {
+  .rpcpjyur1d52 p {
     margin-bottom: 1rem;
     color: var(--muted-foreground);
     line-height: 1.5;
@@ -748,22 +748,22 @@ const styles = `
     font-weight: 200;
   }
 
-  .content-wrapper a {
+  .rpcpjyur1d52 a {
     color: var(--button-bg);
     text-decoration: underline;
   }
 
-  .content-wrapper a:hover {
+  .rpcpjyur1d52 a:hover {
     opacity: 0.8;
   }
 
   /* Внутрішня перелінковка — кольором заголовків */
-  .content-wrapper a[href^="/"],
-  .content-wrapper a[href^="#"] {
+  .rpcpjyur1d52 a[href^="/"],
+  .rpcpjyur1d52 a[href^="#"] {
     color: var(--primary);
   }
 
-  .content-wrapper img {
+  .rpcpjyur1d52 img {
     display: block;
     max-width: 100%;
     height: auto;
@@ -771,13 +771,13 @@ const styles = `
     border-radius: 0.5rem;
   }
 
-  .content-wrapper ul, .content-wrapper ol {
+  .rpcpjyur1d52 ul, .rpcpjyur1d52 ol {
     margin: 1rem 0;
     padding-left: 1.25rem;
     color: var(--muted-foreground);
   }
 
-  .content-wrapper table {
+  .rpcpjyur1d52 table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
@@ -787,7 +787,7 @@ const styles = `
     overflow: hidden;
   }
 
-  .content-wrapper thead th {
+  .rpcpjyur1d52 thead th {
     background: var(--secondary);
     color: var(--primary);
     text-align: left;
@@ -797,7 +797,7 @@ const styles = `
     padding: 1rem;
   }
 
-  .content-wrapper tbody td {
+  .rpcpjyur1d52 tbody td {
     color: var(--muted-foreground);
     font-size: 1.05rem;
     line-height: 1.45;
@@ -806,15 +806,15 @@ const styles = `
     transition: background-color 0.2s ease;
   }
 
-  .content-wrapper thead tr {
+  .rpcpjyur1d52 thead tr {
     border-bottom: 1px solid var(--border);
   }
 
-  .content-wrapper tbody tr:not(:last-child) td {
+  .rpcpjyur1d52 tbody tr:not(:last-child) td {
     border-bottom: 1px solid var(--border);
   }
 
-  .content-wrapper tbody tr:hover td {
+  .rpcpjyur1d52 tbody tr:hover td {
     background: var(--secondary);
     box-shadow: inset 0 0 0 9999px rgba(255, 255, 255, 0.06);
     color: var(--foreground);
@@ -822,26 +822,26 @@ const styles = `
 
  
 
-  .content-wrapper li {
+  .rpcpjyur1d52 li {
     margin-bottom: 0.25rem;
   }
 
-  .content-wrapper blockquote {
+  .rpcpjyur1d52 blockquote {
     border-left: 4px solid var(--primary);
     padding-left: 1.5rem;
     margin: 1.5rem 0;
     font-style: italic;
     color: var(--muted-foreground);
   }
-  .faq-section {
+  .huxh82jb9gqu {
     padding: 0 0 4rem 0;
     background: var(--background);
   }
-  .faq-section .content-wrapper{
+  .huxh82jb9gqu .rpcpjyur1d52{
     line-height: unset;
   } 
   
-  .faq-title {
+  .yj49clupwi4z {
     line-height: 1.25;
     font-size: 2rem;
     font-weight: 700;
@@ -849,13 +849,13 @@ const styles = `
     text-align: center;
   }
   
-  .faq-list {
+  .lqpige2xefi7 {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
   }
   
-  .faq-item {
+  .g5vw21bqcwi2 {
     background: var(--card);
     border-radius: 1.75rem;
     padding: 1rem;
@@ -864,7 +864,7 @@ const styles = `
     transition: all 0.3s ease;
   }
   
-  .faq-question {
+  .x2ff7f69lpem {
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--primary);
@@ -875,11 +875,11 @@ const styles = `
     transition: background 0.3s ease;
   }
   
-  .faq-question:hover {
+  .x2ff7f69lpem:hover {
     background-color: var(--secondary);
   }
   
-  .faq-answer {
+  .fn68q9pcfrjv {
     padding: 0; 
     color: var(--muted-foreground);
     line-height: 1.6;
@@ -890,42 +890,42 @@ const styles = `
     max-height: 1000px; 
   }
   
-  .faq-answer.open {
+  .fn68q9pcfrjv.mj7kg34zuggo {
     height: auto;
     opacity: 1;
   }
   
-  .faq-toggle-icon {
+  .jsf6qyig2w5t {
     display: flex;
     margin-left: 1rem;
     transition: transform 0.3s ease;
   }
   
-  .faq-toggle-icon svg {
+  .jsf6qyig2w5t svg {
     transition: transform 0.3s ease;
   }
   
   
   
-  .faq-toggle-icon.open {
+  .jsf6qyig2w5t.mj7kg34zuggo {
     transform: rotate(180deg); 
   }
 
 
   /* Footer */
-  .site-footer {
+  .n64ouklb4202 {
     background: var(--secondary);
     border-top: 1px solid var(--border);
     padding: 2rem 0 7rem 0;
   }
 
-  .footer-content {
+  .k17t6bgu938b {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
   }
 
-  .footer-top {
+  .j8aoch8c71o8 {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -933,14 +933,14 @@ const styles = `
     gap: 1.5rem;
   }
 
-  .footer-certifications {
+  .u002xzcee4v2 {
     display: flex;
     align-items: center;
     gap: 1.5rem;
     flex-wrap: wrap;
   }
 
-  .cert-item {
+  .boc6llecc9md {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -948,25 +948,25 @@ const styles = `
     font-size: 0.875rem;
   }
 
-  .footer-certification-link {
+  .umakk4c9iqe9 {
     display: flex;
     align-items: center;
     line-height: 0;
     transition: opacity 0.2s ease;
   }
 
-  .footer-certification-link:hover {
+  .umakk4c9iqe9:hover {
     opacity: 0.8;
   }
 
-  .footer-certification-image {
+  .z5kdcdrkfcfi {
     display: block;
     max-width: 160px;
     max-height: 42px;
     object-fit: contain;
   }
 
-  .age-badge {
+  .lc94t9s59xti {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -979,30 +979,30 @@ const styles = `
     font-size: 0.875rem;
   }
 
-  .footer-links {
+  .mlb5ks3fncy3 {
     display: flex;
     align-items: center;
     gap: 1.5rem;
     flex-wrap: wrap;
   }
 
-  .footer-link {
+  .isb68pccgn1x {
     color: var(--muted-foreground);
     text-decoration: none;
     font-size: 0.875rem;
     transition: color 0.3s;
   }
 
-  .footer-link:hover {
+  .isb68pccgn1x:hover {
     color: var(--primary);
   }
   
-  .footer-menu-item {
+  .wmoabxsdjdce {
     position: relative;
     list-style-type: none;
   }
 
-  .footer-submenu {
+  .j8aifk3npdyc {
     position: absolute;
     top: 100%;
     left: 0;
@@ -1019,13 +1019,13 @@ const styles = `
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   }
 
-  .footer-menu-item:hover .footer-submenu {
+  .wmoabxsdjdce:hover .j8aifk3npdyc {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
   }
 
-  .footer-submenu a {
+  .j8aifk3npdyc a {
     display: block;
     color: var(--muted-foreground);
     text-decoration: none;
@@ -1034,24 +1034,24 @@ const styles = `
     white-space: nowrap;
   }
 
-  .footer-submenu a:hover {
+  .j8aifk3npdyc a:hover {
     background: var(--accent);
     color: var(--primary);
   }
 
-  .footer-bottom {
+  .m398xwuoe4ux {
     padding-top: 1.5rem;
     border-top: 1px solid var(--border);
     text-align: center;
   }
 
-  .footer-copyright {
+  .gdm6e9ksh3zj {
     color: var(--muted-foreground);
     font-size: 0.875rem;
   }
 
   /* Bonus Popup */
-  .bonus-popup {
+  .xc7szd3onxsd {
     position: fixed;
     bottom: 0;
     left: 0;
@@ -1063,7 +1063,7 @@ const styles = `
     animation: slideUp 0.3s ease-out;
   }
 
-  .bonus-popup.hidden {
+  .xc7szd3onxsd.oukbuv1ycuix {
     display: none;
   }
 
@@ -1076,7 +1076,7 @@ const styles = `
     }
   }
 
-  .popup-content {
+  .wu5907g0zbk1 {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1084,7 +1084,7 @@ const styles = `
     gap: 1rem;
   }
 
-  .popup-text {
+  .wtu2ljh921xi {
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--primary);
@@ -1092,13 +1092,13 @@ const styles = `
     text-align: center;
   }
 
-  .popup-buttons {
+  .zs78brrkvcan {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
 
-  .btn-close {
+  .tjn9lguz5xz6 {
     padding: 0.25rem;
     color: var(--muted-foreground);
     background: transparent;
@@ -1107,29 +1107,29 @@ const styles = `
     transition: color 0.3s;
   }
 
-  .btn-close:hover {
+  .tjn9lguz5xz6:hover {
     color: var(--foreground);
   }
 
   /* Responsive */
   /* Tablets: slots 2 per row instead of 3+1 */
   @media (max-width: 1100px) {
-    .slots-grid { grid-template-columns: repeat(2, 1fr); }
+    .y9xpj4f9ue04 { grid-template-columns: repeat(2, 1fr); }
   }
 
   /* Mobile: side paddings halved */
   @media (max-width: 768px) {
-    .container { padding: 0 0.5rem; }
-    .slots-grid, .bonuses-grid, .content-wrapper { padding: 0 1rem; }
-    .hero-background { padding: 1.5rem 0.75rem; }
-    .slider-btn-left { left: -0.5rem; }
-    .slider-btn-right { right: -0.5rem; }
-    .slider-btn { display: none; } /* cards stack, all shown */
+    .y5nxmekqdfig { padding: 0 0.5rem; }
+    .y9xpj4f9ue04, .ed0am2ii647m, .rpcpjyur1d52 { padding: 0 1rem; }
+    .ud3b4vbk2c7y { padding: 1.5rem 0.75rem; }
+    .y0syihkc78un { left: -0.5rem; }
+    .jmwd57wtkz5l { right: -0.5rem; }
+    .ihlddgwqequa { display: none; } /* cards stack, all shown */
   }
 
   /* Desktop: show only the current slider window */
   @media (min-width: 769px) {
-    .slider-item-hidden { display: none !important; }
+    .c0yi1g871ka1 { display: none !important; }
   }
 
   @media (max-width: 768px) {
@@ -1138,7 +1138,7 @@ const styles = `
       overflow-x: hidden;
     }
 
-    .site-header {
+    .ozmiyxtyzchn {
       position: fixed;
       top: 0;
       left: 0;
@@ -1147,11 +1147,11 @@ const styles = `
       z-index: 6000;
     }
 
-    .site-header + * {
+    .ozmiyxtyzchn + * {
       margin-top: 150px;
     }
 
-    .header-content {
+    .os9kdl5aud09 {
       position: relative;
       flex-direction: column;
       justify-content: center;
@@ -1159,17 +1159,17 @@ const styles = `
       padding: 1rem 3.25rem 1rem;
     }
 
-    .header-content .logo {
+    .os9kdl5aud09 .g49279t3j9xd {
       justify-content: center;
     }
 
-    .header-buttons {
+    .ktzvnyglm5rn {
       justify-content: center;
       flex-wrap: wrap;
       order: 2;
     }
 
-    .burger-button {
+    .o8nrlhh66cds {
       display: flex;
       position: absolute;
       top: 1rem;
@@ -1177,7 +1177,7 @@ const styles = `
       z-index: 1001;
     }
 
-    .nav-bar {
+    .uyfg9lrkldds {
       position: fixed;
       top: 0;
       right: -100%;
@@ -1196,7 +1196,7 @@ const styles = `
       overflow-y: auto;
     }
 
-    .nav-bar::before {
+    .uyfg9lrkldds::before {
       content: '';
       position: absolute;
       inset: 0;
@@ -1204,18 +1204,18 @@ const styles = `
       z-index: -1;
     }
 
-    .nav-bar.open {
+    .uyfg9lrkldds.mj7kg34zuggo {
       right: 0;
     }
 
-    .nav-close {
+    .m5afed970cw5 {
       display: flex;
       position: absolute;
       top: 1rem;
       right: 1rem;
     }
 
-    .nav-content {
+    .kqui9hjxiwcw {
       flex-direction: column;
       align-items: flex-start;
       justify-content: flex-start;
@@ -1226,16 +1226,16 @@ const styles = `
       background: color-mix(in srgb, var(--secondary) 92%, #000);
     }
 
-    .menu-item {
+    .myaxuyvnqlib {
       width: 100%;
     }
 
-    .nav-link {
+    .jywo34et59i2 {
       width: 100%;
       font-size: 1.05rem;
     }
 
-    .submenu {
+    .ng3gyuu86wvp {
       position: static;
       min-width: 0;
       margin-top: 0.5rem;
@@ -1249,74 +1249,74 @@ const styles = `
       transform: none;
     }
 
-    .hero-title {
+    .c5rqb48vape0 {
       font-size: 2.5rem;
     }
 
-    .hero-section {
+    .jaud8a4p6jo9 {
       padding: 2rem 1rem;
     }
 
-    .slots-grid {
+    .y9xpj4f9ue04 {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .bonuses-grid {
+    .ed0am2ii647m {
       grid-template-columns: 1fr;
     }
-    .bonus-card {
+    .pntsw40860rb {
       min-height: 220px;
       border-radius: 0.75rem;
     }
-    .bonus-header {
+    .cf5r2czyypzk {
       border-radius: 0.75rem 0.75rem 0 0;
     }
-    .bonus-content {
+    .tbd0rcggrzex {
       border-radius: 0 0 0.75rem 0.75rem;
     }
-    .popup-content{
+    .wu5907g0zbk1{
       padding: 1rem 0;
     }
-    .popup-content .logo-image{
+    .wu5907g0zbk1 .q1ul0tmmjof6{
       height: 30px;
     }
-    .popup-text {
+    .wtu2ljh921xi {
       font-size: 0.775rem;
     }
-    .popup-content .btn{
+    .wu5907g0zbk1 .n9caqxoidv34{
       font-size: 0.75rem;
     } 
     
-      .content-wrapper table {
+      .rpcpjyur1d52 table {
     overflow-x: auto;
     white-space: nowrap;
     display: block;
     text-align:left;
   }
-  .content-wrapper td, .content-wrapper th {
+  .rpcpjyur1d52 td, .rpcpjyur1d52 th {
     width: 1%;
   }
 
-    .header-buttons .btn {
+    .ktzvnyglm5rn .n9caqxoidv34 {
       padding: 0.375rem 1rem;
       font-size: 0.875rem;
     }
 
-    .content-wrapper {
+    .rpcpjyur1d52 {
       font-size: 1rem;
     }
 
-    .content-wrapper img {
+    .rpcpjyur1d52 img {
       float: none !important;
       margin: 1.25rem auto !important;
       max-width: 100%;
       height: auto;
     }
 
-    .faq-list, .section-title{
+    .lqpige2xefi7, .g1lvsrrqjy6y{
       width: 100%;
     }
-    .faq-section .container{
+    .huxh82jb9gqu .y5nxmekqdfig{
       flex-direction: column;
     }
   }
@@ -1596,18 +1596,18 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
 
       <div>
         {/* Header */}
-        <header className="site-header">
-          <div className="container">
-            <div className="header-content">
-              <div className="logo">
+        <header className="ozmiyxtyzchn">
+          <div className="y5nxmekqdfig">
+            <div className="os9kdl5aud09">
+              <div className="g49279t3j9xd">
                 <a href={normalizeUrl(urlSite)}>
-                  <img src={getMediaUrl(data.logo)} alt={getMediaAlt(data.logo, siteName)} className="logo-image"/>
+                  <img src={getMediaUrl(data.logo)} alt={getMediaAlt(data.logo, siteName)} className="q1ul0tmmjof6"/>
                 </a>
               </div>
-              <nav className={`nav-bar ${isMobileMenuOpen ? 'open' : ''}`}>
+              <nav className={`uyfg9lrkldds ${isMobileMenuOpen ? 'mj7kg34zuggo' : ''}`}>
                 <button
                     type="button"
-                    className="nav-close"
+                    className="m5afed970cw5"
                     aria-label="Close menu"
                     onClick={() => setIsMobileMenuOpen(false)}
                 >
@@ -1615,21 +1615,21 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
-                <ul className="nav-content">
+                <ul className="kqui9hjxiwcw">
                   {data.header_menu && data.header_menu.length > 0 ? (
                       data.header_menu.map((item, index) => (
-                          <li key={item.id || index} className="menu-item">
+                          <li key={item.id || index} className="myaxuyvnqlib">
                             <a
                                 href={item.link && item.link.trim() ? item.link : redirectLink}
-                                className="nav-link"
+                                className="jywo34et59i2"
                             >
                               {item.label}
                               {item.submenu && item.submenu.length > 0 && (
-                                  <span className="menu-arrow">▼</span>
+                                  <span className="w8qdguw6x20y">▼</span>
                               )}
                             </a>
                             {item.submenu && item.submenu.length > 0 && (
-                                <div className="submenu">
+                                <div className="ng3gyuu86wvp">
                                   {item.submenu.map((subitem, subindex) => (
                                       <a
                                           key={subitem.id || subindex}
@@ -1644,17 +1644,17 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
                       ))
                   ) : (
                       <>
-                        <li><a href="#home" className="nav-link">Home</a></li>
-                        <li><a href="#slots" className="nav-link">Slots</a></li>
-                        <li><a href="#bonuses" className="nav-link">Bonuses</a></li>
+                        <li><a href="#home" className="jywo34et59i2">Home</a></li>
+                        <li><a href="#slots" className="jywo34et59i2">Slots</a></li>
+                        <li><a href="#bonuses" className="jywo34et59i2">Bonuses</a></li>
                       </>
                   )}
                 </ul>
               </nav>
-              <div className="header-buttons">
+              <div className="ktzvnyglm5rn">
                 {loginText && (
                     <button
-                        className="btn btn-outline"
+                        className="n9caqxoidv34 gj7p7glw3fw0"
                         onClick={() => {
                           const link = redirectLink ? redirectLink : '/';
                           window.location.href = link;
@@ -1666,7 +1666,7 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
 
                 {registerText && (
                     <button
-                        className="btn btn-primary"
+                        className="n9caqxoidv34 fak3ip89ambm"
                         onClick={() => {
                           const link = redirectLink ? redirectLink : '/';
                           window.location.href = link;
@@ -1678,7 +1678,7 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
               </div>
               <button
                   type="button"
-                  className="burger-button"
+                  className="o8nrlhh66cds"
                   aria-label="Open menu"
                   aria-expanded={isMobileMenuOpen}
                   onClick={() => setIsMobileMenuOpen(true)}
@@ -1695,30 +1695,30 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
         {/* Hero Banner */}
         <section
             id="home"
-            className="hero-section"
+            className="jaud8a4p6jo9"
             style={{
               backgroundImage: backgroundImage
                   ? `url(${backgroundImage})`
                   : `linear-gradient(135deg, var(--secondary) 0%, var(--background) 100%)`,
             }}
         >
-          <div className="header__gradient"></div>
-          <div className="hero-bg"></div>
-          <div className="hero-overlay"></div>
-          <div className="container">
-            <div className="hero-content">
-              {heroBadge && <span className="hero-badge">{heroBadge}</span>}
-              <div className="hero-background">
-                <h1 className="hero-title">
-                  <span className="hero-accent">{heroTitle}</span>
+          <div className="f2dywwck8whu"></div>
+          <div className="invtlmrsvm0z"></div>
+          <div className="jg5a88aaa8ip"></div>
+          <div className="y5nxmekqdfig">
+            <div className="yh81jk8s3j4m">
+              {heroBadge && <span className="lkcn9wgl7yma">{heroBadge}</span>}
+              <div className="ud3b4vbk2c7y">
+                <h1 className="c5rqb48vape0">
+                  <span className="hm5myvvgpbj5">{heroTitle}</span>
                 </h1>
-                <p className="hero-subtitle">{heroSubtitle}</p>
-                <p className="hero-description">
+                <p className="xac12uxoj31m">{heroSubtitle}</p>
+                <p className="jndtec4l73gq">
                   {data.tagline || 'Start your winning journey today with the best welcome offer in online gaming!'}
                 </p>
               </div>
               <button
-                  className="btn btn-primary btn-lg btn-hero color-main-btn"
+                  className="n9caqxoidv34 fak3ip89ambm q20i55zrykdq dsdp1xu190o6 ww0z4a3yuph2"
                   onClick={() => {
                     const link = redirectLink ? redirectLink : '/';
                     window.location.href = link;
@@ -1732,19 +1732,19 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
 
         {/* Slots Section */}
         {slots.length > 0 && (
-            <section id="slots" className="slots-section">
-              <div className="container">
+            <section id="slots" className="a0453sy41hjg">
+              <div className="y5nxmekqdfig">
                 {slotsTitle && (
-                    <h2 className="section-title">
+                    <h2 className="g1lvsrrqjy6y">
                       {slotsTitle}
                     </h2>
                 )}
-                <div className="slider-container">
+                <div className="wpsm7e9u6fa5">
                   {slots.length > visibleSlots && (
                   <button
                       onClick={handleSlotPrev}
                       disabled={slotStartIndex === 0}
-                      className="slider-btn slider-btn-left"
+                      className="ihlddgwqequa y0syihkc78un"
                   >
                     <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -1752,25 +1752,25 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
                   </button>
                   )}
 
-                  <div className="slots-grid">
+                  <div className="y9xpj4f9ue04">
                     {slots.map((slot, slotIndex) => {
                       const index = slotIndex
                       const isSlotHidden = slotIndex < slotStartIndex || slotIndex >= slotStartIndex + visibleSlots
                       const logoUrl = getLogoUrl(slot)
                       const slotName = getSlotDisplayName(slot, slotIndex)
                       return (
-                          <div key={slot.id || index} className={`slot-card${isSlotHidden ? ' slider-item-hidden' : ''}`}>
+                          <div key={slot.id || index} className={`jhwcpowt78ui${isSlotHidden ? ' c0yi1g871ka1' : ''}`}>
                             {logoUrl ? (
-                                <img src={logoUrl} alt={slot.logo_alt || getMediaAlt(slot.logo, slotName)} className="slot-image" />
+                                <img src={logoUrl} alt={slot.logo_alt || getMediaAlt(slot.logo, slotName)} className="xlv0wu8vhboa" />
                             ) : (
-                                <div className="slot-image" style={{ background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '3rem' }}>
+                                <div className="xlv0wu8vhboa" style={{ background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '3rem' }}>
                                   🎰
                                 </div>
                             )}
-                            <div className="slot-overlay">
-                              <div className="slot-background">
-                                <span className="slot-name">{slotName}</span>
-                                <button className="btn btn-primary slot-play-btn" aria-label="Play" onClick={() => slot.link && (window.location.href = slot.link)}>
+                            <div className="g71wdhh6a5xv">
+                              <div className="xl90i56g5hxp">
+                                <span className="pc20c01d958q">{slotName}</span>
+                                <button className="n9caqxoidv34 fak3ip89ambm hdqnzebscbip" aria-label="Play" onClick={() => slot.link && (window.location.href = slot.link)}>
                                   ▶️
                                 </button>
                               </div>
@@ -1784,7 +1784,7 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
                   <button
                       onClick={handleSlotNext}
                       disabled={slotStartIndex >= slots.length - visibleSlots}
-                      className="slider-btn slider-btn-right"
+                      className="ihlddgwqequa jmwd57wtkz5l"
                   >
                     <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -1798,19 +1798,19 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
 
         {/* Bonuses Section */}
         {bonuses.length > 0 && (
-        <section id="bonuses" className="bonuses-section">
-          <div className="container">
+        <section id="bonuses" className="dtabl1kswdvn">
+          <div className="y5nxmekqdfig">
             {bonusTitle && (
-            <h2 className="section-title">
+            <h2 className="g1lvsrrqjy6y">
               {bonusTitle}
             </h2>
             )}
-            <div className="slider-container">
+            <div className="wpsm7e9u6fa5">
               {bonuses.length > visibleBonuses && (
               <button
                 onClick={handleBonusPrev}
                 disabled={bonusStartIndex === 0}
-                className="slider-btn slider-btn-left"
+                className="ihlddgwqequa y0syihkc78un"
               >
                 <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -1818,7 +1818,7 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
               </button>
               )}
 
-              <div className="bonuses-grid">
+              <div className="ed0am2ii647m">
                 {bonuses.map((bonus, bonusIndex) => {
                   const index = bonusIndex
                   const isBonusHidden = bonusIndex < bonusStartIndex || bonusIndex >= bonusStartIndex + visibleBonuses
@@ -1827,8 +1827,8 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
                   const bonusName = bonus.Name || bonus.name || fallbackBonus?.Name || fallbackBonus?.name || `Bonus ${bonusIndex + 1}`
 
                   return (
-                      <div key={bonus.id || index} className={`bonus-card${isBonusHidden ? ' slider-item-hidden' : ''}`}>
-                        <div className="bonus-header">
+                      <div key={bonus.id || index} className={`pntsw40860rb${isBonusHidden ? ' c0yi1g871ka1' : ''}`}>
+                        <div className="cf5r2czyypzk">
                           {bonusLogo ? (
                               <img
                                   src={bonusLogo}
@@ -1836,17 +1836,17 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
 
                               />
                           ) : (
-                              <svg className="bonus-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg className="fizg4yzlvd7q" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
                               </svg>
                           )}
                         </div>
 
-                        <div className="bonus-content">
-                          <h3 className="bonus-name">{bonusName}</h3>
+                        <div className="tbd0rcggrzex">
+                          <h3 className="jw6ej3jrifa1">{bonusName}</h3>
 
                           <button
-                              className="btn btn-primary"
+                              className="n9caqxoidv34 fak3ip89ambm"
                               style={{ width: '100%', padding: '0.5rem' }}
                               onClick={() => bonus.link && (window.location.href = bonus.link)}
                           >
@@ -1862,7 +1862,7 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
               <button
                 onClick={handleBonusNext}
                 disabled={bonusStartIndex >= bonuses.length - visibleBonuses}
-                className="slider-btn slider-btn-right"
+                className="ihlddgwqequa jmwd57wtkz5l"
               >
                 <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -1876,20 +1876,20 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
 
         {/* Custom Content Section */}
         {processedContent && (
-          <section className="content-section">
-            <div className="container">
-              <div className="content-wrapper" dangerouslySetInnerHTML={{ __html: wrapH2Sections(cleanInternalLinks(processedContent, data.url || data.name)) }} />
+          <section className="llhoulrlbeso">
+            <div className="y5nxmekqdfig">
+              <div className="rpcpjyur1d52" dangerouslySetInnerHTML={{ __html: wrapH2Sections(cleanInternalLinks(processedContent, data.url || data.name)) }} />
             </div>
           </section>
         )}
 
         {/* FAQ */}
         {faqs.length > 0 && (
-            <section id="faq" className="faq-section">
-              <div className="container">
-                <div className="content-wrapper">
-                  <h2 className="faq-title">{faqTitle}</h2>
-                  <div className="faq-list">
+            <section id="faq" className="huxh82jb9gqu">
+              <div className="y5nxmekqdfig">
+                <div className="rpcpjyur1d52">
+                  <h2 className="yj49clupwi4z">{faqTitle}</h2>
+                  <div className="lqpige2xefi7">
                     {faqs.map((item, index) => {
                       const [isOpen, setIsOpen] = useState(false);
                       const toggleAnswer = () => {
@@ -1897,10 +1897,10 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
                       };
 
                       return (
-                          <div key={item.id || index} className="faq-item">
-                            <div className="faq-question" onClick={toggleAnswer}>
+                          <div key={item.id || index} className="g5vw21bqcwi2">
+                            <div className="x2ff7f69lpem" onClick={toggleAnswer}>
                               {item.question}
-                              <span className={`faq-toggle-icon ${isOpen ? 'open' : ''}`}>
+                              <span className={`jsf6qyig2w5t ${isOpen ? 'mj7kg34zuggo' : ''}`}>
                     {isOpen ? (
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -1912,7 +1912,7 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
                             strokeWidth="2"
                             strokeLinecap="round"
                             strokeLinejoin="round"
-                            className="lucide lucide-chevron-down h-4 w-4 shrink-0 transition-transform duration-200"
+                            className="dncocr0lnrto cg5iggswylme dpr4m0xa0ocb g8tarn4ras3x dc8u68bobx2z lf2a9unv2u9c f5ijgpnsss5b"
                         >
                           <path d="m6 9 6 6 6-6"></path>
                         </svg>
@@ -1927,14 +1927,14 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
                             strokeWidth="2"
                             strokeLinecap="round"
                             strokeLinejoin="round"
-                            className="lucide lucide-chevron-down h-4 w-4 shrink-0 transition-transform duration-200"
+                            className="dncocr0lnrto cg5iggswylme dpr4m0xa0ocb g8tarn4ras3x dc8u68bobx2z lf2a9unv2u9c f5ijgpnsss5b"
                         >
                           <path d="m6 9 6 6 6-6"></path>
                         </svg>
                     )}
                   </span>
                             </div>
-                            <div className={`faq-answer ${isOpen ? 'open' : ''}`}>{item.answer}</div>
+                            <div className={`fn68q9pcfrjv ${isOpen ? 'mj7kg34zuggo' : ''}`}>{item.answer}</div>
                           </div>
                       );
                     })}
@@ -1947,58 +1947,58 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
         </main>
 
         {/* Footer */}
-        <footer className="site-footer">
-          <div className="container">
-            <div className="footer-content">
-              <div className="footer-top">
-                <div className="logo">
+        <footer className="n64ouklb4202">
+          <div className="y5nxmekqdfig">
+            <div className="k17t6bgu938b">
+              <div className="j8aoch8c71o8">
+                <div className="g49279t3j9xd">
                   <a href={normalizeUrl(urlSite)}>
-                    <img src={getMediaUrl(data.logo)} alt={getMediaAlt(data.logo, siteName)} className="logo-image"/>
+                    <img src={getMediaUrl(data.logo)} alt={getMediaAlt(data.logo, siteName)} className="q1ul0tmmjof6"/>
                   </a>
                 </div>
 
-                <div className="footer-certifications">
+                <div className="u002xzcee4v2">
                   {footerImages.length > 0 ? (
                       footerImages.map((item, index) => (
                           <a
                               key={item.id || index}
                               href={item.link || '#'}
-                              className="footer-certification-link"
+                              className="umakk4c9iqe9"
                               target="_blank"
                               rel="nofollow"
                           >
                             <img
                                 src={item.imageUrl}
                                 alt={item.imageAlt}
-                                className="footer-certification-image"
+                                className="z5kdcdrkfcfi"
                             />
                           </a>
                       ))
                   ) : (
                       <>
-                        <div className="cert-item">
+                        <div className="boc6llecc9md">
                           <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                           </svg>
                           <span>FairPlay</span>
                         </div>
-                        <div className="age-badge">18+</div>
+                        <div className="lc94t9s59xti">18+</div>
                       </>
                   )}
                 </div>
 
-                <div className="footer-links">
+                <div className="mlb5ks3fncy3">
                   {data.footer_menu && data.footer_menu.length > 0 && (
                       data.footer_menu.map((item, index) => (
-                          <div key={item.id || index} className="footer-menu-item">
+                          <div key={item.id || index} className="wmoabxsdjdce">
                             <a
                                 href={item.link && item.link.trim() ? item.link : redirectLink}
-                                className="footer-link"
+                                className="isb68pccgn1x"
                             >
                               {item.label}
                             </a>
                             {item.submenu && item.submenu.length > 0 && (
-                                <div className="footer-submenu">
+                                <div className="j8aifk3npdyc">
                                   {item.submenu.map((subitem, subindex) => (
                                       <a
                                           key={subitem.id || subindex}
@@ -2015,8 +2015,8 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
                 </div>
               </div>
 
-              <div className="footer-bottom">
-                <p className="footer-copyright">
+              <div className="m398xwuoe4ux">
+                <p className="gdm6e9ksh3zj">
                   {data.footer_text ||
                       `© ${year}. All rights reserved. ${siteName} Casino.`}
                 </p>
@@ -2026,23 +2026,23 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
         </footer>
 
         {/* Bonus Popup */}
-        <div className={`bonus-popup ${showPopup ? '' : 'hidden'}`}>
-          <div className="container">
-            <div className="popup-content">
+        <div className={`xc7szd3onxsd ${showPopup ? '' : 'oukbuv1ycuix'}`}>
+          <div className="y5nxmekqdfig">
+            <div className="wu5907g0zbk1">
               {getMediaUrl(data.popup_logo) && (
-                  <div className="logo">
+                  <div className="g49279t3j9xd">
                     <img
                         src={getMediaUrl(data.popup_logo)}
                         alt={getMediaAlt(data.popup_logo, 'Logo')}
-                        className="logo-image"
+                        className="q1ul0tmmjof6"
                     />
                   </div>
               )}
-              <div className="popup-text">{popupText}</div>
+              <div className="wtu2ljh921xi">{popupText}</div>
 
-              <div className="popup-buttons">
+              <div className="zs78brrkvcan">
                 <button
-                    className="btn btn-primary color-main-btn"
+                    className="n9caqxoidv34 fak3ip89ambm ww0z4a3yuph2"
                     onClick={() => {
                       const link = redirectLink ? redirectLink : '/';
                       window.location.href = link;
@@ -2051,7 +2051,7 @@ export default function TupchiyTemplate({ logoSize = null }: { logoSize?: ImageS
                   {getBonusBtn}
                 </button>
                 <button
-                    className="btn-close"
+                    className="tjn9lguz5xz6"
                     onClick={() => {
                       setShowPopup(false)
                       setIsPopupDismissed(true)

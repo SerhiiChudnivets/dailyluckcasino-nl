@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /trackback/
 Disallow: /play/*
 
-Sitemap: https://dailyluckcasino.nll/sitemap.xml
+Sitemap: https://dailyluckcasino.nl/sitemap.xml

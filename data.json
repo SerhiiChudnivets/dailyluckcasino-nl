@@ -170,7 +170,7 @@
   },
   "seo_description": "DailyLuck Casino voor Nederlandse spelers: welkomstbonus tot 150% + 150 FS, wekelijkse cashback tot 15%, dagelijkse prize draws en opnames tot €2.000 per dag.",
   "redirect_site": null,
-  "class_salt": null,
+  "class_salt": "cfa569a0cafb083fb3015d48b0d5b46e",
   "hero_title": "DailyLuck Casino – Elke Dag een Nieuwe Kans",
   "hero_subtitle": "Dagelijks 10.000 free spins in de pot",
   "hero_badge": "DailyLuck Casino – Jouw Dagelijkse Kans",
@@ -401,8 +401,8 @@
     }
   ],
   "url": "dailyluckcasino.nl",
-  "_generated_at": "2026-12-14T17:00:52.731Z",
+  "_generated_at": "2026-12-15T13:05:16.861Z",
   "_version": "1.0.0",
-  "_last_deploy": "2026-12-14T17:00:55.022Z",
-  "_deploy_trigger": "t9dhfh"
+  "_last_deploy": "2026-12-15T13:05:17.698Z",
+  "_deploy_trigger": "ijqzc4"
 }
